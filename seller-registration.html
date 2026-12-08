@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BASHEBA — Business seller registration</title>
+<meta name="description" content="Seller registration preview for BASHEBA marketplace." />
+<meta name="robots" content="noindex,nofollow" />
+<style>
+:root{--navy:#131921;--navy2:#232f3e;--gold:#febd69;--bg:#f1f3f5;--ink:#18212b;--muted:#66717c;--line:#d8dee5;--green:#18794e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:17px max(18px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:800;letter-spacing:1px}.logo span{color:var(--gold)}header small{color:#d6dce2}
+main{max-width:850px;margin:28px auto;padding:0 15px}.intro{background:linear-gradient(110deg,#eaf3fc,#fff);padding:25px;border-radius:12px;margin-bottom:18px}.intro h1{margin:0 0 8px;font-size:27px}.intro p{color:#536170;line-height:1.5;margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:16px;box-shadow:0 2px 8px #16202a08}
+h2{font-size:18px;margin:0 0 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700}input,select{width:100%;padding:12px;border:1px solid #cbd3dc;border-radius:7px;font-size:14px;background:white}input:focus,select:focus{outline:2px solid #9bc8ec;border-color:#3986bd}.hint{font-size:12px;color:var(--muted);line-height:1.4}.checks{display:grid;gap:12px}.check{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.45}.check input{width:auto;margin-top:2px}.submit{background:#ffd814;border:0;border-radius:24px;padding:13px 22px;font-weight:700;cursor:pointer;font-size:14px}.submit:hover{background:#f7ca00}.status{display:none;margin-top:16px;padding:16px;border-radius:9px;background:#edf8f1;border:1px solid #a9d9bb;color:#145b38;line-height:1.5}.status.pending{background:#fff7e8;border-color:#f1d19a;color:#75500b}.status strong{display:block;margin-bottom:5px}.fine{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+footer{text-align:center;padding:24px;color:#68737e;font-size:12px}
+@media(max-width:800px){
+  body{font-size:16px;overflow-wrap:anywhere}
+  img,video,iframe,embed,object{max-width:100%}
+  img,video{height:auto}
+  header{flex-wrap:wrap;gap:8px 16px}
+  header small,label,input,select,.hint,.check,.submit,.fine,footer{font-size:16px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field{min-width:0}
+  input,select,.check,.submit{min-height:44px}
+  input[type="file"]{padding:0 8px}
+  input[type="file"]::file-selector-button{min-width:44px;min-height:44px;margin-inline-end:8px;font:inherit}
+  .check{align-items:center;min-width:44px;cursor:pointer}
+  .check input{flex:none;width:20px;height:20px;min-height:0;margin:0}
+  .submit{width:100%}
+}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.field.full{grid-column:auto}.card{padding:17px}.intro{padding:20px}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">BASHEBA<span>.</span></div><small>BUSINESS SELLER REGISTRATION</small></div><small><a href="index.html" style="color:inherit">Back to marketplace</a></small></header>
+<main>
+<section class="intro"><h1>Start selling on BASHEBA</h1><p>Complete this sample form to preview the information BASHEBA will request from sellers. This version does not create an account, upload documents, or send information.</p></section>
+<form id="sellerForm">
+<section class="card">
+<h2>1. Business details</h2>
+<div class="grid">
+<div class="field"><label for="legal">Registered legal business name *</label><input id="legal" required placeholder="Name on official registration"></div>
+<div class="field"><label for="shop">Public shop name *</label><input id="shop" required placeholder="Name customers will see"></div>
+<div class="field"><label for="country">Country of registration *</label><select id="country" required><option value="">Select country</option><option>Ghana</option><option>Nigeria</option><option>United Kingdom</option><option>United States</option><option>Canada</option><option>South Africa</option><option>Other</option></select></div>
+<div class="field"><label for="reg">Business registration number *</label><input id="reg" required placeholder="Official registration number"></div>
+<div class="field"><label for="type">Business type *</label><select id="type" required><option value="">Select type</option><option>Limited company</option><option>Partnership</option><option>Other registered entity</option></select></div>
+<div class="field"><label for="category">Main business category *</label><select id="category" required><option value="">Select category</option><option>Electronics</option><option>Fashion</option><option>Home & Living</option><option>Beauty</option><option>Sports</option><option>Food & Grocery</option><option>Other</option></select></div>
+<div class="field full"><label for="address">Registered business address *</label><input id="address" required placeholder="Street, city, region/state, postal code"></div>
+</div>
+</section>
+<section class="card">
+<h2>2. Account owner and contact</h2>
+<div class="grid">
+<div class="field"><label for="owner">Authorized representative's full name *</label><input id="owner" required placeholder="Full legal name"></div>
+<div class="field"><label for="email">Business email *</label><input id="email" type="email" required placeholder="name@business.com"></div>
+<div class="field"><label for="phone">Business phone number *</label><input id="phone" type="tel" required placeholder="+ country code and number"></div>
+<div class="field"><label for="website">Business website (optional)</label><input id="website" type="url" placeholder="https://"></div>
+</div>
+</section>
+<section class="card">
+<h2>3. Verification and public contact</h2>
+<div class="grid">
+<div class="field full"><label for="doc">Business registration document (not collected in this preview)</label><input id="doc" type="file" accept=".pdf,.png,.jpg,.jpeg"><span class="hint">Do not upload sensitive documents here. Secure document handling will be added with the verified seller backend.</span></div>
+</div>
+<div class="checks" style="margin-top:17px">
+<label class="check"><input type="checkbox" id="consent" required><span>I agree that the business phone number entered above will be publicly visible to BASHEBA customers on the seller profile. *</span></label>
+<label class="check"><input type="checkbox" id="truth" required><span>I confirm that I am authorized to represent this registered business and that the information submitted is accurate. *</span></label>
+<label class="check"><input type="checkbox" id="terms" required><span>I agree to follow BASHEBA's seller rules and applicable laws in the countries where I operate. *</span></label>
+</div>
+</section>
+<section class="card">
+<button class="submit" type="submit">Check sample form</button>
+<p class="fine">Preview only: this page checks that required fields are completed in your browser. It does not submit an application. A live launch needs secure server-side storage, seller verification, privacy terms and an admin review process.</p>
+<div class="status" id="status" role="status" aria-live="polite"><strong id="statusTitle"></strong><span id="statusText"></span></div>
+</section>
+</form>
+</main>
+<footer>© BASHEBA · Seller registration preview · No data is sent or stored.</footer>
+<script>
+document.getElementById('sellerForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const status=document.getElementById('status');
+ const title=document.getElementById('statusTitle');
+ const text=document.getElementById('statusText');
+ status.style.display='block';
+ status.className='status pending';
+ title.textContent='Sample form check complete';
+ text.textContent='The required fields passed browser validation. This is only a preview: no application was sent, no account was created, and no information or document was uploaded.';
+ status.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body></html>

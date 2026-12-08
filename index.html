@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131921">
+<title>BASHEBA — Shop the world</title>
+<meta name="description" content="Discover products and independent sellers on BASHEBA marketplace." />
+<meta name="robots" content="index,follow" />
+<style>
+:root{--navy:#131921;--navy2:#232f3e;--gold:#febd69;--blue:#146eb4;--bg:#eaeded;--ink:#17212b;--muted:#65717c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}.top{background:var(--navy);color:white;padding:14px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800;letter-spacing:1px;white-space:nowrap}.brand span{color:var(--gold)}
+.tag{font-size:11px;color:#d5dbe1;display:block;margin-top:3px;letter-spacing:1.5px}
+.search{display:flex;flex:1;min-width:220px;height:42px}.search input{flex:1;min-width:0;border:0;padding:0 13px;font-size:15px;border-radius:5px 0 0 5px;outline:none}.search button{border:0;background:var(--gold);padding:0 18px;border-radius:0 5px 5px 0;font-weight:bold;cursor:pointer}
+.toplink{font-size:13px;line-height:1.35}.toplink b{display:block;font-size:14px}
+.nav-toggle{display:none}.nav{background:var(--navy2);color:white;padding:11px max(18px,calc((100% - 1180px)/2));display:flex;gap:24px;overflow:auto;white-space:nowrap;font-size:13px}
+.hero{max-width:1180px;margin:18px auto 0;padding:34px 28px;background:linear-gradient(115deg,#e8f2fb,#fff 62%,#ffe4c4);border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:190px}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 10px;color:#172b43}.hero p{margin:0;color:#475569;max-width:520px;line-height:1.5}.hero .pill{display:inline-block;background:#172b43;color:white;padding:10px 16px;border-radius:5px;margin-top:17px;font-size:13px;font-weight:bold}
+.hero-art{font-size:76px;white-space:nowrap}
+.wrap{max-width:1180px;margin:22px auto;padding:0 12px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:0 4px 13px}.section-head h2{font-size:21px;margin:0}.section-head small{color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{background:white;border-radius:7px;padding:15px 8px;text-align:center;font-size:13px;font-weight:bold;box-shadow:0 1px 2px #0000000c}.cat .emoji{font-size:30px;display:block;margin-bottom:8px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{background:white;border-radius:7px;padding:13px;min-width:0;box-shadow:0 1px 2px #0000000c}.photo{height:145px;background:#f4f6f8;border-radius:5px;display:grid;place-items:center;font-size:58px}.product h3{font-size:15px;line-height:1.35;margin:12px 0 7px;min-height:40px}.price{font-size:19px;font-weight:800;color:#172b43}.seller{font-size:12px;color:var(--muted);margin:6px 0 12px}.contact{display:block;border:0;background:#ffd814;border-radius:20px;padding:9px 12px;width:100%;font-weight:bold;cursor:pointer;text-align:center;color:#17212b}.seller-cta{max-width:240px;text-decoration:none}.note{font-size:12px;color:var(--muted);line-height:1.5;margin:14px 4px 0}
+footer{background:var(--navy2);color:#e8edf2;margin-top:35px;padding:25px 18px;text-align:center;font-size:13px}.empty{display:none;background:white;padding:30px;text-align:center;border-radius:7px;color:var(--muted)}
+@media(max-width:800px){
+  body{font-size:16px;overflow-wrap:anywhere}
+  img,video,iframe,embed,object{max-width:100%}
+  img,video{height:auto}
+  .top{justify-content:space-between;gap:12px}
+  .brand{display:block;min-height:44px}
+  .toplink{display:none}
+  .search{order:1;flex:1 1 100%;min-width:0;height:46px}
+  .search input:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+  .nav-toggle:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 12px;border:1px solid #65717c;border-radius:5px;background:var(--navy2);color:white;cursor:pointer}
+  .nav{flex-direction:column;gap:0;padding:4px 18px;overflow:visible;white-space:normal}
+  .nav.is-collapsed{display:none}
+  .nav a{display:flex;align-items:center;min-height:44px;padding:8px 0}
+  .hero{margin-inline:12px}
+  .hero>div:first-child{min-width:0}
+  .hero .pill{display:inline-flex;align-items:center;min-width:44px;min-height:44px;font-size:16px}
+  .hero-art{font-size:54px;line-height:1.1}
+  .section-head{flex-wrap:wrap;align-items:baseline}
+  .categories{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .product h3{min-height:0}
+  .contact{min-width:44px;min-height:44px}
+  .tag,.search input,.search button,.nav-toggle,.nav,.section-head small,.cat,.product h3,.seller,.contact,.note,footer{font-size:16px}
+}
+@media(max-width:480px){
+  .hero{margin:12px 10px 0;padding:24px 18px;flex-direction:column;align-items:flex-start;gap:12px}
+  .hero-art{align-self:flex-end;font-size:42px}
+  .wrap{margin-top:18px}
+  .photo{height:120px}
+}
+@media(max-width:360px){.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.products{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">BASHEBA<span>.</span><span class="tag">SHOP THE WORLD</span></a>
+  <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden><span aria-hidden="true">☰</span> Menu</button>
+  <form class="search" onsubmit="event.preventDefault();filterProducts()">
+    <input id="searchInput" type="search" placeholder="Search products, brands and more..." aria-label="Search products">
+    <button type="submit">Search</button>
+  </form>
+  <div class="toplink">Welcome to<br><b>BASHEBA</b></div>
+  <div class="toplink">Customer accounts<br><b>Coming soon</b></div>
+</header>
+<nav class="nav" id="site-nav" aria-label="Main"><a href="#categories">☰ All categories</a><a href="#products">Today's picks</a><a href="seller-registration.html">Sell on BASHEBA</a><a href="#about">About us</a></nav>
+<section class="hero">
+  <div><h1>Find what you love.<br>Shop the world.</h1><p>Explore products from independent sellers and discover something new every day.</p><a class="pill" href="#products">Explore products</a></div>
+  <div class="hero-art" aria-hidden="true">🛍️🌍</div>
+</section>
+<main class="wrap">
+  <section id="categories" tabindex="-1">
+    <div class="section-head"><h2>Shop by category</h2><small>Discover more on BASHEBA</small></div>
+    <div class="categories">
+      <a class="cat" href="#products" onclick="setSearch('Electronics')"><span class="emoji">📱</span>Electronics</a>
+      <a class="cat" href="#products" onclick="setSearch('Fashion')"><span class="emoji">👕</span>Fashion</a>
+      <a class="cat" href="#products" onclick="setSearch('Home')"><span class="emoji">🏠</span>Home & Living</a>
+      <a class="cat" href="#products" onclick="setSearch('Beauty')"><span class="emoji">✨</span>Beauty</a>
+      <a class="cat" href="#products" onclick="setSearch('Sports')"><span class="emoji">⚽</span>Sports</a>
+      <a class="cat" href="#products" onclick="setSearch('Accessories')"><span class="emoji">🎒</span>Accessories</a>
+    </div>
+  </section>
+  <section id="products" tabindex="-1" style="margin-top:26px">
+    <div class="section-head"><h2>Popular finds</h2><small>Example products for the demo</small></div>
+    <div class="products" id="productGrid">
+      <article class="product" data-search="wireless headphones electronics audio">
+        <div class="photo">🎧</div><h3>Wireless Bluetooth Headphones</h3><div class="price">Price set by seller</div><div class="seller">Category: Electronics · Seller listing demo</div><button class="contact" onclick="demoMessage()">Contact seller</button>
+      </article>
+      <article class="product" data-search="fashion sneakers shoes">
+        <div class="photo">👟</div><h3>Everyday Casual Sneakers</h3><div class="price">Price set by seller</div><div class="seller">Category: Fashion · Seller listing demo</div><button class="contact" onclick="demoMessage()">Contact seller</button>
+      </article>
+      <article class="product" data-search="home living lamp decor">
+        <div class="photo">💡</div><h3>Modern Home Desk Lamp</h3><div class="price">Price set by seller</div><div class="seller">Category: Home & Living · Seller listing demo</div><button class="contact" onclick="demoMessage()">Contact seller</button>
+      </article>
+      <article class="product" data-search="accessories backpack bag">
+        <div class="photo">🎒</div><h3>Daily Travel Backpack</h3><div class="price">Price set by seller</div><div class="seller">Category: Accessories · Seller listing demo</div><button class="contact" onclick="demoMessage()">Contact seller</button>
+      </article>
+    </div>
+    <div class="empty" id="empty">No demo products match that search. Try another word.</div>
+    <p class="note">This is an early visual prototype. Product names are examples; no real sellers, prices, checkout, accounts or payments are connected yet.</p>
+  </section>
+  <section id="sell" tabindex="-1" style="margin-top:28px;background:white;border-radius:7px;padding:22px">
+    <div class="section-head"><h2>Grow your business with BASHEBA</h2></div>
+    <p style="color:#536170;line-height:1.55">Reach shoppers beyond your local area. Our next build stage will add seller registration, product uploads and seller profile pages.</p>
+    <a class="contact seller-cta" href="seller-registration.html">Start seller registration</a>
+  </section>
+  <section id="about" tabindex="-1" style="margin-top:20px">
+    <div class="section-head"><h2>About BASHEBA</h2></div>
+    <p class="note">BASHEBA is a marketplace concept designed to connect buyers and independent sellers around the world. This preview does not yet process orders or payments. Seller applications are a local demonstration only; no personal information is transmitted or stored.</p>
+  </section>
+</main>
+<footer>© 2026 BASHEBA · Shop the world · Marketplace preview</footer>
+<script>
+const navToggle = document.querySelector('.nav-toggle');
+const siteNav = document.getElementById('site-nav');
+
+function setMenuExpanded(expanded) {
+  navToggle.setAttribute('aria-expanded', String(expanded));
+  siteNav.classList.toggle('is-collapsed', !expanded);
+}
+
+setMenuExpanded(false);
+navToggle.hidden = false;
+navToggle.addEventListener('click', () => {
+  setMenuExpanded(navToggle.getAttribute('aria-expanded') === 'false');
+});
+siteNav.addEventListener('click', (event) => {
+  if (navToggle.offsetWidth && event.target.closest('a')) setMenuExpanded(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navToggle.offsetWidth && navToggle.getAttribute('aria-expanded') === 'true' &&
+      (event.target === navToggle || siteNav.contains(event.target))) {
+    setMenuExpanded(false);
+    navToggle.focus();
+  }
+});
+
+function filterProducts(){const q=document.getElementById('searchInput').value.toLowerCase().trim();let shown=0;document.querySelectorAll('.product').forEach(p=>{const ok=p.dataset.search.includes(q)||p.innerText.toLowerCase().includes(q);p.style.display=ok?'':'none';if(ok)shown++});document.getElementById('empty').style.display=shown?'none':'block'}
+function setSearch(q){document.getElementById('searchInput').value=q;filterProducts()}
+function demoMessage(){alert('This is a sample product only. Seller contact will be available when verified seller profiles are connected.')}
+</script>
+</body>
+</html>
